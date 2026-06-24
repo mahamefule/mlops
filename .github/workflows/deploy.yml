@@ -27,17 +27,18 @@ jobs:
       - name: Train Model
         run: python train.py
 
-      - name: Configure AWS
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-            aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-            aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-            aws-region: ${{ secrets.AWS_REGION }}
+      # - name: Configure AWS
+      #   uses: aws-actions/configure-aws-credentials@v4
+      #   with:
+      #       aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      #       aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      #       aws-region: ${{ secrets.AWS_REGION }}
 
-      - name: upload model to s3 bucket
-        run: |
-          aws s3 cp sales_model.pkl s3://mlops-bucket-2306/model/sales_model.pkl
+      # - name: upload model to s3 bucket
+      #   run: |
+      #     aws s3 cp sales_model.pkl s3://mlops-bucket-2306/model/sales_model.pkl
 
-      - name: Upload status
-        run: |
-         echo "trained model file uploaded succesfully"
+      # - name: Upload status
+      #   run: |
+      #    echo "trained model file uploaded succesfully"
+
